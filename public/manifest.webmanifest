@@ -1,0 +1,10 @@
+{
+  "name": "Bench Cluster Booking",
+  "short_name": "Bench",
+  "description": "See and reserve shared project clusters.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#071713",
+  "icons": [{ "src": "/cluster-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

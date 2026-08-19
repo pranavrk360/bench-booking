@@ -1,0 +1,12 @@
+Read `AGENTS.md` and `PROJECT_BRIEF.md` fully.
+
+Then implement the first local frontend prototype described under “First Task” in `AGENTS.md`.
+
+Before editing:
+1. Inspect the current repository.
+2. Tell me the exact commands and files you plan to create or change.
+3. Use the existing project if one is already initialized; otherwise scaffold it in the current folder.
+4. Do not connect Supabase yet.
+5. Prioritize a polished mobile-first UI rather than a generic admin dashboard.
+
+After implementation, run lint, type-check, tests if present, and the production build. Summarize the result and any decisions that still require my input.

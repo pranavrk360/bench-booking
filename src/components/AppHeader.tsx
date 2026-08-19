@@ -1,0 +1,6 @@
+import { LogOut } from 'lucide-react'
+import type { Person } from '../domain/types'
+
+export function AppHeader({ person, onLogout }: { person: Person; onLogout: () => Promise<void> }) {
+  return <header className="flex items-center justify-between gap-3 border-b border-black/[.07] py-4"><div className="flex items-center gap-3"><div className="grid h-11 w-11 grid-cols-2 gap-1 rounded-2xl bg-ink p-2.5"><i className="rounded-sm bg-mint"/><i className="rounded-sm bg-mint"/><i className="rounded-sm bg-mint"/><i className="rounded-sm bg-coral"/></div><div><p className="font-display text-xl font-extrabold tracking-tight">BENCH</p><p className="hidden text-xs text-black/50 sm:block">Cluster booking</p></div></div><div className="flex items-center gap-2"><div className="rounded-full border border-black/10 bg-white px-4 py-2 text-right shadow-sm"><p className="text-sm font-bold leading-tight">{person.name}</p><p className="hidden text-[10px] text-black/40 sm:block">Signed in</p></div><button onClick={() => void onLogout()} aria-label="Log out" title="Log out" className="grid h-11 w-11 place-items-center rounded-full border border-black/10 bg-white text-black/55 shadow-sm transition hover:bg-red-50 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"><LogOut size={17}/></button></div></header>
+}

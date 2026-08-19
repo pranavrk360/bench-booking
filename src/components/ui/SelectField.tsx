@@ -1,0 +1,9 @@
+import * as Select from '@radix-ui/react-select'
+import { Check, ChevronDown } from 'lucide-react'
+import { cn } from './cn'
+
+export type SelectOption = { value: string; label: string; disabled?: boolean }
+
+export function SelectField({ value, onChange, options, placeholder, ariaLabel, className }: { value: string; onChange: (value: string) => void; options: SelectOption[]; placeholder: string; ariaLabel: string; className?: string }) {
+  return <Select.Root value={value || undefined} onValueChange={onChange}><Select.Trigger aria-label={ariaLabel} className={cn('flex min-h-12 w-full items-center justify-between rounded-2xl border border-black/10 bg-white px-4 text-left text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500 data-[placeholder]:text-black/45', className)}><Select.Value placeholder={placeholder}/><Select.Icon><ChevronDown size={17}/></Select.Icon></Select.Trigger><Select.Portal><Select.Content position="popper" sideOffset={6} collisionPadding={12} className="z-[80] max-h-[min(22rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-2xl border border-black/10 bg-white p-1.5 shadow-2xl"><Select.ScrollUpButton className="grid h-7 place-items-center">▲</Select.ScrollUpButton><Select.Viewport>{options.map((option) => <Select.Item key={option.value} value={option.value} disabled={option.disabled} className="relative flex min-h-11 select-none items-center rounded-xl py-2 pl-10 pr-4 text-sm font-semibold outline-none data-[highlighted]:bg-mint data-[disabled]:cursor-not-allowed data-[disabled]:text-black/30"><Select.ItemIndicator className="absolute left-3"><Check size={16}/></Select.ItemIndicator><Select.ItemText>{option.label}</Select.ItemText></Select.Item>)}</Select.Viewport><Select.ScrollDownButton className="grid h-7 place-items-center">▼</Select.ScrollDownButton></Select.Content></Select.Portal></Select.Root>
+}
